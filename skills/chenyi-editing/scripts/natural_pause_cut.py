@@ -2,6 +2,7 @@
 Python 3.10+, FFmpeg/ffprobe. No third-party Python dependency.
 """
 import argparse, hashlib, json, math, re, subprocess
+from fractions import Fraction
 from pathlib import Path
 
 def run(argv):
@@ -92,13 +93,28 @@ def main():
     if p.get('source_sha256')!=digest(src):raise ValueError('Source differs from reviewed plan')
     cuts=approved_cuts(p)
     if not cuts:raise ValueError('No explicitly reviewed cuts; keep using original source')
-    mapping=build_map(p['source_duration'],cuts)
+    requested_cuts=cuts
+    source_metadata=probe(a.ffprobe,src)
+    source_video=next(s for s in source_metadata['streams'] if s['codec_type']=='video')
+    fps=Fraction(source_video['avg_frame_rate']);source_frames=int(source_video['nb_frames'])
+    video_duration=float(source_frames/fps)
+    if Fraction(source_video['r_frame_rate'])!=fps or abs(float(source_video.get('duration',video_duration))-video_duration)>.08:
+        raise ValueError('Frame-aligned trimming requires a verified CFR source; use an appropriate VFR editing workflow')
+    if abs(video_duration-p['source_duration'])>.12:raise ValueError('Audio/container duration differs from video; inspect source before trimming')
+    cuts=[]
+    for start,end in requested_cuts:
+        # Quantize inward, never extend a reviewed deletion into adjacent speech.
+        first=math.ceil(start*float(fps)-1e-7);last=math.floor(end*float(fps)+1e-7)
+        if last<=first:raise ValueError('Reviewed cut contains no complete source frame')
+        cuts.append((float(first/fps),float(last/fps)))
+    mapping=build_map(video_duration,cuts)
     out=Path(a.output).resolve()
     if out==src or out.exists():raise FileExistsError('Never overwrite source or an existing output')
     out.parent.mkdir(parents=True,exist_ok=True)
     filters=[];labels=[]
     for i,k in enumerate(mapping):
-        filters.extend([f"[0:v:0]trim=start={k['source_in']}:end={k['source_out']},setpts=PTS-STARTPTS[v{i}]",
+        start_frame=round(k['source_in']*float(fps));end_frame=round(k['source_out']*float(fps))
+        filters.extend([f"[0:v:0]trim=start_frame={start_frame}:end_frame={end_frame},setpts=N/({fps}*TB)[v{i}]",
                         f"[0:a:0]atrim=start={k['source_in']}:end={k['source_out']},asetpts=PTS-STARTPTS[a{i}]"])
         labels.append(f'[v{i}][a{i}]')
     filters.append(''.join(labels)+f'concat=n={len(mapping)}:v=1:a=1[v][a]')
@@ -106,10 +122,13 @@ def main():
     run([a.ffmpeg,'-hide_banner','-v','error','-n','-i',src,'-filter_complex_script',graph,'-map','[v]','-map','[a]',
          '-c:v','libx264','-preset','veryfast','-crf','18','-threads','2','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out])
     actual=probe(a.ffprobe,out);expected=mapping[-1]['timeline_out']
-    if abs(float(actual['format']['duration'])-expected)>.12:raise RuntimeError('Duration mismatch; inspect output before using')
+    actual_video=next(s for s in actual['streams'] if s['codec_type']=='video')
+    expected_frames=round(expected*float(fps))
+    if abs(float(actual['format']['duration'])-expected)>.12 or int(actual_video.get('nb_frames',0))!=expected_frames:
+        raise RuntimeError('Video frame count/duration mismatch; inspect output before using')
     run([a.ffmpeg,'-v','error','-i',out,'-f','null','-'])
     result=dict(schema_version=1,source=str(src),source_sha256=p['source_sha256'],output=str(out),output_sha256=digest(out),
-        source_duration=p['source_duration'],duration=expected,removed=p['source_duration']-expected,cuts=cuts,keep=mapping,
+        source_duration=video_duration,duration=expected,removed=video_duration-expected,cuts=cuts,requested_cuts=requested_cuts,source_fps=str(fps),frames=expected_frames,keep=mapping,
         technical='pass',listening='not_done',motion_review='not_done',status='rough_cut_pending_listening')
     write_json(out.with_suffix('.time-map.json'),result);print(json.dumps(result,ensure_ascii=False))
 

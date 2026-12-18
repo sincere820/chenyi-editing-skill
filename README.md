@@ -2,7 +2,17 @@
 
 把口播原片剪成竖屏成片：语义分句、自然气口、白黄标题、胸口字幕、匹配且尽量不重复的 B-roll、身份与 AI 标识。默认本地 MP4 + 字幕 + 渲染源，需要可视化剪辑台时再使用 ChatCut。
 
-完整源码位于 [`skills/chenyi-editing/`](skills/chenyi-editing/)，遵循 [Agent Skills 格式](https://agentskills.io/specification)。所有 v2.0.0 技能包文件均保留；8 个原有 Python 脚本保持逐字节一致。本次源码包装版本为 2.0.1，视觉风格 CY-001 仍为 2.0.0。
+完整源码位于 [`skills/chenyi-editing/`](skills/chenyi-editing/)，遵循 [Agent Skills 格式](https://agentskills.io/specification)。当前完整流程版本 **2.1.0（2026-12-18）**。CY-001仍为默认风格，CY-002只在明确指定时启用；视觉风格版本独立管理。
+
+## v2.1.0 完整升级
+
+本次将去气口与微停顿、Auto-Editor、指定变速、白黄柔阴影封面、实测BGM、首帧封面、无BGM无封面备份、热点证据与时间口径、联系方式水印、单文案多版本去重统一入库。原片不动；正式目录只放MP4，每条交付说明B-roll段数和覆盖率。新工具支持封面生成和混音/备份，渲染器增加人物构图、横屏完整主体、缓存完整性与视频流帧数检查。
+
+[更新记录](CHANGELOG.md) · [一键同步提示词](一键同步提示词.md) · [同步与维护规则](skills/chenyi-editing/references/maintenance-and-sync.md) · [当前版本校验清单](release-manifest.json) · [v2.1验证报告](validation/v2.1.0.md)
+
+已有克隆先保留本地改动，在克隆目录运行 `git pull --ff-only`，再同步 `skills/chenyi-editing/` 到agent实际使用的技能目录；只拉源码不会自动更新已安装副本。大更新以仓库版本为准，小更新可先发可复制补丁，下一次大更新统一合并。更新目录、工具和字体按接收环境配置，不继承别人的专属目录权限。
+
+当前源码：[Download ZIP](https://github.com/sincere820/chenyi-editing-skill/archive/refs/heads/main.zip)。版本包：[v2.1.0 ZIP](https://github.com/sincere820/chenyi-editing-skill/blob/main/chenyi-editing-v2.1.0.zip)。历史v2.0.0 ZIP与旧校验清单保持不动；当前脚本允许经验证后演进，不再把“原脚本逐字节不变”当作升级前提。
 
 ## 一键安装到 Codex
 
@@ -41,11 +51,11 @@ Skills CLI 1.7.6 对 Codex 的项目目录是 `.agents/skills/chenyi-editing`，
 1. 在安装技能的项目中打开 Codex。安装后新开一个会话，使客户端重新发现技能；用 `npx skills list --agent codex` 检查安装结果，全局安装加 `--global`。
 2. 输入 `$chenyi-editing` 明确调用。让 agent 先读取 SKILL.md，再检查视频、素材、字体及执行工具是否可用。
 3. 提供原片路径、素材目录、输出目录、标题；逐字稿可作为校对依据，不能代替实际音频时间码。桌面本地路径需要在该 agent 的环境里真实可读，云端会话不会自动看见你的 E 盘。
-4. 先检查代表段预览，再渲染全片。真实切点、素材来源和验收状态都保存进项目；没有听音能力时，切点保留待审，不宣称已经听过。
+4. 先检查代表段预览，再渲染全片。真实切点、素材来源和验收状态都保存进项目；仅执行有依据且在已授权范围内的裁切，边界不可靠的微停顿保留待审，不宣称未进行的听审。
 
 可直接使用：
 
-> $chenyi-editing 使用 CY-001。原片：[路径]；B-roll：[目录]；输出：[目录]；标题：[标题]。保留原口播，听审后收紧无意义长空白并保留自然呼吸；素材尽量丰富且不重复。沿用我已确认的身份与AI标识，先出预览，再交付MP4、字幕和渲染源。需要ChatCut剪辑台时我会另说。
+> $chenyi-editing 使用 CY-001。原片：[路径]；B-roll：[目录]；输出：[目录]；标题：[标题]。保留原口播，先按音轨证据处理无效气口并保留自然呼吸，记录实际听审范围；素材尽量丰富且不重复。沿用我已确认的身份与AI标识，先出预览，再交付MP4、字幕和渲染源。需要ChatCut剪辑台时我会另说。
 
 Codex 的技能加载方式与可用执行权限以当前客户端为准，参考 [OpenAI 官方技能说明](https://developers.openai.com/codex/skills)。本仓库验证 CLI 安装落盘和可读取性，不把它说成已经在所有 Codex 客户端中自动运行成功。
 
@@ -54,7 +64,7 @@ Codex 的技能加载方式与可用执行权限以当前客户端为准，参�
 | 用途 | 需要 | 是否自动安装 |
 |---|---|---|
 | Skills CLI 安装 | Node.js ≥22.20、npm/npx、Git、npm/GitHub 网络 | npx 获取 CLI；不升级系统 Node |
-| 视频渲染 | Python 3.10+、Pillow `>=10,<13`、FFmpeg、ffprobe | 手动或由 agent 在授权范围内准备 |
+| 视频渲染 | Python 3.10+、Pillow `>=10,<13`、numpy `>=1.21,<3`、FFmpeg、ffprobe | 手动或由 agent 在授权范围内准备 |
 | 字幕与图像 | FFmpeg 含 libass、libx264、AAC；思源宋体 SC Heavy 独立 OTF | 字体不随包提供 |
 | 真实时间码 | 自有带词时间转写，或可选 Faster-Whisper `>=1.1,<2` | 模型首次下载另需网络与空间 |
 | 气口复核 | 能理解音频的 agent 或用户听审 | 脚本检测不能替代听审 |
@@ -67,6 +77,8 @@ Codex 的技能加载方式与可用执行权限以当前客户端为准，参�
 python -m venv .venv
 # Windows: .venv/Scripts/python.exe；macOS/Linux: .venv/bin/python
 python -m pip install -r requirements.txt
+# 需要跨版本画面指纹时（OpenCV可选）：
+python -m pip install -r requirements-audit.txt
 # 仅选择本地转写时：
 python -m pip install -r requirements-transcription.txt
 ffmpeg -version
@@ -97,7 +109,7 @@ python scripts/init_project.py --source "/media/原片.mp4" --project "/work/新
 
 ## 风格索引
 
-默认 **CY-001｜陈一经典口播**：白黄常驻标题、粗宋单行胸口字幕、100%黑影、自然气口。新风格编号 CY-002、CY-003，须先完成参数和效果图再登记。
+默认 **CY-001｜陈一经典口播**：白黄常驻标题、粗宋单行胸口字幕、100%黑影、自然气口。CY-002为可选底部大字幕样式，须明确指定才启用；后续新风格从未占用编号递增登记。
 
 [查看带图风格索引](skills/chenyi-editing/styles/风格索引.md) · [风格参数](skills/chenyi-editing/styles/CY-001-陈一经典口播/profile.json)
 
@@ -109,11 +121,11 @@ python scripts/init_project.py --source "/media/原片.mp4" --project "/work/新
 
 [下载原版 v2.0.0 ZIP](chenyi-editing-v2.0.0.zip) · [原版文件校验清单](SHA256SUMS.json)
 
-原 ZIP 不修改；它是 2.0.0 历史快照。当前源码版的安装文档修正不追写进原 ZIP。仓库 Code → Download ZIP 可下载当前源码；解压后将 `skills/chenyi-editing` 复制到目标 agent 的技能目录。
+原 ZIP 不修改；它是 2.0.0历史快照；最新源码和v2.1.0包不追写旧ZIP。仓库 Code → Download ZIP 可下载当前源码；解压后将 `skills/chenyi-editing` 复制到目标 agent 的技能目录。
 
 ## 验证结果
 
-[本次安装与迁移验证报告](VALIDATION.md)区分本地发现、远程发现、安装、脚本测试和未测项目。原有脚本行为验证记录见 [validation.md](skills/chenyi-editing/references/validation.md)。
+[本次安装与迁移验证报告](VALIDATION.md)区分本地发现、远程发现、安装、脚本测试和未测项目。历史脚本行为验证记录见 [validation.md](skills/chenyi-editing/references/validation.md)。
 
 维护者可运行：
 
@@ -122,7 +134,7 @@ python -m pip install -r requirements-dev.txt
 python tools/validate_skill.py
 ```
 
-结构检查覆盖 YAML、相对文档链接、HTML资源、JSON、Python语法、原ZIP文件完整性以及8个脚本逐字节不变。示例 JSON 的 media/fonts 路径有意留作占位；不是缺失的发布资源。
+结构检查覆盖 YAML、相对文档链接、HTML资源、JSON、Python语法、原ZIP文件完整性以及历史文件保留情况；当前脚本变更另列并执行行为测试。示例 JSON 的 media/fonts 路径有意留作占位；不是缺失的发布资源。
 
 ## 版权与授权状态
 

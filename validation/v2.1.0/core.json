@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "checks": [
+    "detect_short_and_long_pauses_without_auto_approval",
+    "reject_unreviewed_render",
+    "synchronized_trim_decode_duration",
+    "source_unchanged_and_overwrite_rejected",
+    "captions_and_broll_retime_with_source_offset",
+    "reject_caption_crossing_removed_speech_boundary",
+    "relative_paths_still_and_video_subtitles_full_render",
+    "existing_render_not_overwritten"
+  ],
+  "scope": "Synthetic audio/video only, not human semantic or listening validation",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "source_sha256": "38113d3ca743197bfe1682959aed03834c0a94fc784bd709f7a1d902a1d995cd",
+  "font_sha256": "d033af54f96530476faed924ab5d5e9e6ef0833495670fd57bab9a7758398048"
+}

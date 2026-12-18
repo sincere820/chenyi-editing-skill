@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "checks": [
+    "cover_generation_and_base_unchanged",
+    "cover_white_yellow_title_present",
+    "existing_cover_not_overwritten",
+    "delivery_decode_frames_duration",
+    "backup_reuses_unchanged_master",
+    "measured_music_gain_uses_actual_levels",
+    "only_frame0_replaced_with_cover",
+    "frame1_restores_original_picture",
+    "existing_delivery_not_overwritten",
+    "original_music_mode_unit_gain",
+    "no_cover_video_stream_copy",
+    "dedup_detects_same_file_same_time_same_sentence"
+  ],
+  "first_frame_mae": 1.895460390946502,
+  "second_frame_mae": 0.17137602880658437,
+  "cv2_available": true,
+  "scope": "Generated fixtures only; no real speech listening; current machine execution only"
+}

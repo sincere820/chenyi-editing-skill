@@ -1,0 +1,129 @@
+{
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "style": {
+    "font_family": "Source Han Serif SC Heavy",
+    "font_file": "",
+    "fonts_dir": "",
+    "ass_size_multiplier": 1.4,
+    "max_caption_width": 930,
+    "font_note": "目标标题/字幕：截图字由永胜粗宋。当前本机回退为思源宋体Heavy；没有原字体时不宣称字体一致。字号15/9等为剪辑软件界面单位，不能直接当1080画布像素。",
+    "caption_y": 1318,
+    "caption_size": 90,
+    "title_lines": [
+      {
+        "text": "",
+        "y": 170,
+        "size": 100,
+        "color": "FFFFFF"
+      },
+      {
+        "text": "",
+        "y": 302,
+        "size": 100,
+        "color": "FFF3AE"
+      }
+    ],
+    "identity": [
+      {
+        "text": "",
+        "x": 120,
+        "y": 1154,
+        "size": 60,
+        "color": "FFF3AE"
+      },
+      {
+        "text": "",
+        "x": 250,
+        "y": 1138,
+        "size": 30,
+        "color": "FFFFFF"
+      },
+      {
+        "text": "",
+        "x": 250,
+        "y": 1180,
+        "size": 30,
+        "color": "FFFFFF"
+      }
+    ],
+    "footer": [
+      {
+        "text": "个人观点",
+        "x": 540,
+        "y": 1763,
+        "size": 38,
+        "color": "D6D6D6"
+      },
+      {
+        "text": "无不良引导",
+        "x": 540,
+        "y": 1808,
+        "size": 38,
+        "color": "D6D6D6"
+      }
+    ],
+    "vertical": [
+      {
+        "glyphs": [
+          "此",
+          "视",
+          "频",
+          "借",
+          "助",
+          "了",
+          "AI",
+          "技",
+          "术"
+        ],
+        "x": 1040,
+        "y": 1500,
+        "step": 30,
+        "size": 24,
+        "color": "DDDDDD"
+      }
+    ],
+    "shadow_alpha": "00",
+    "max_caption_characters": 11,
+    "source_credit_template": {
+      "text": "（部分素材来源网络）",
+      "x": 540,
+      "y": 1894,
+      "size": 32,
+      "color": "D6D6D6",
+      "condition": "仅确实使用网络素材时，制作计划中追加到footer；非无条件常驻"
+    },
+    "reference_editor_values": {
+      "title": {
+        "font": "字由永胜粗宋",
+        "size": 15,
+        "character_spacing": 0,
+        "line_spacing": 5
+      },
+      "caption": {
+        "font": "字由永胜粗宋",
+        "size": 9,
+        "character_spacing": 1,
+        "line_spacing": 0
+      },
+      "identity_description": {
+        "font": "字由美玲体（截图文字，名称仍需字体文件确认）",
+        "size": 5
+      }
+    },
+    "broll_label_y": 1670,
+    "broll_label_size": 26
+  },
+  "reference": {
+    "local_video": "E:/禹橙IP视频/风格2.mp4",
+    "video_seconds": 3,
+    "video_fps": 60,
+    "scope": "仅确认短样片的排版；未据3秒样片推断全片转场、配乐或B-roll密度",
+    "exact_font_status": "字由永胜粗宋及身份说明字体尚未在本机定位；不宣称像素级一致"
+  },
+  "selection": "explicit_only; default remains CY-001"
+}

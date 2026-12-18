@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "checks": [
+    "explicit_host_framing",
+    "landscape_with_blurred_background",
+    "context_note_rendering",
+    "corrupt_cache_quarantined_and_regenerated",
+    "final_video_frames_validated",
+    "source_unchanged"
+  ],
+  "scope": "Synthetic two-second media only, not manual typography or speech listening approval"
+}

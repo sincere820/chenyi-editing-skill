@@ -23,5 +23,5 @@
     {"start": 0.2, "end": 2, "text": "结构示例不是实测字幕", "timing_basis": "illustrative_only"}
   ],
   "assets": {"demo": {"path": "media/broll.mp4", "type": "video", "origin": "接收方自有素材"}},
-  "broll": [{"start": 3, "end": 5, "asset_id": "demo", "source_in": 1, "focus_x": 0.5, "label": "场景示意", "reason": "结构示例，实际片中须写具体语义理由"}]
+  "broll": [{"start": 3, "end": 5, "asset_id": "demo", "source_in": 1, "focus_x": 0.5, "label": "场景示意", "reason": "结构示例，实际片中须写具体语义理由", "scene_group_id": "g1-opening", "special_reuse_reason": ""}]
 }

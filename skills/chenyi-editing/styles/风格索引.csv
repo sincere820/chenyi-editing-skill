@@ -1,2 +1,3 @@
 ﻿id,name,version,status,folder,profile,preview,description
 CY-001,陈一经典口播,2.0.0,active,CY-001-陈一经典口播,CY-001-陈一经典口播/profile.json,CY-001-陈一经典口播/CY-001-效果图.jpg,手剪样片衍生：白黄双行常驻标题、粗宋胸口字幕、100%黑影、自然气口、丰富且不重复的语义B-roll
+CY-002,陈一底部大字幕,1.0.0,active,CY-002-陈一底部大字幕,CY-002-陈一底部大字幕/profile.json,CY-002-陈一底部大字幕/CY-002-效果图.jpg,白＋浅黄双行标题、下置大字幕、横排身份条；版式可执行，原字由字体未定位时使用明确标注的思源宋体回退。仅明确指定时启用。

@@ -41,12 +41,14 @@ def subtitles(plan,spans,duration,path):
         # ASS em-height differs from the visible glyph size for Source Han Serif.
         # This factor is a measured profile setting, not a global font rule.
         rendered_size=round(size*st.get('ass_size_multiplier',1),2)
-        shadow=f'{{\\an{align}\\pos({x+5},{y+5})\\fs{rendered_size}\\c&H000000&\\alpha&H{st.get('shadow_alpha','00')}&\\bord0\\shad0\\blur4}}'
+        shadow=f'{{\\an{align}\\pos({x+5},{y+5})\\fs{rendered_size}\\c&H000000&\\alpha&H{st.get("shadow_alpha","00")}&\\bord0\\shad0\\blur4}}'
         events.append(f'Dialogue: 0,{ass_time(a)},{ass_time(b)},Base,,0,0,0,,{shadow}{safe_text(text)}')
         tags=f'{{\\an{align}\\pos({x},{y})\\fs{rendered_size}\\c&H{bgr}&}}'
         events.append(f'Dialogue: {layer},{ass_time(a)},{ass_time(b)},Base,,0,0,0,,{tags}{safe_text(text)}')
     for line in st['title_lines']:
         add(0,duration,line['text'],540,line['y'],line['size'],line['color'])
+    for note in plan.get('context_notes',[]):
+        add(note['start'],note['end'],note['text'],note.get('x',540),note.get('y',1400),note.get('size',30),note.get('color','F0D891'),layer=3)
     srt=[]
     for c in plan['captions']:
         if c['start']>=duration:continue
@@ -59,7 +61,7 @@ def subtitles(plan,spans,duration,path):
             for line in st.get('identity',[]):
                 add(sp['start'],sp['end'],line['text'],line['x'],line['y'],line['size'],line['color'],align=4)
         elif sp.get('label'):
-            add(sp['start'],sp['end'],sp['label'],540,1780,30,layer=1)
+            add(sp['start'],sp['end'],sp['label'],540,st.get('broll_label_y',1780),st.get('broll_label_size',30),layer=1)
     for line in st.get('footer',[]):
         add(0,duration,line['text'],line['x'],line['y'],line['size'],line['color'])
     for column in st.get('vertical',[]):
@@ -106,6 +108,9 @@ def main():
         if a>=total:break
         if a>cursor:spans.append({'kind':'host','start':cursor/fps,'end':a/fps,'source_in':cursor/fps,'path':str(master)})
         sp={'kind':'broll','start':a/fps,'end':z/fps,'source_in':b['source_in'],'path':p['assets'][b['asset_id']]['path'],'label':b.get('label'),'focus_x':b.get('focus_x',0.5)}
+        if b.get('zoom',1)!=1 or b.get('focus_y',.5)!=.5:
+            if not 1<=b.get('zoom',1)<=3 or not 0<=b.get('focus_y',.5)<=1:raise ValueError('Invalid crop')
+            sp.update(zoom=b.get('zoom',1),focus_y=b.get('focus_y',.5))
         sp['media_type']=p['assets'][b['asset_id']].get('type','video')
         spans.append(sp);cursor=z
     if cursor<total:spans.append({'kind':'host','start':cursor/fps,'end':end,'source_in':cursor/fps,'path':str(master)})
@@ -120,19 +125,45 @@ def main():
         frames=round((sp['end']-sp['start'])*fps)
         if frames<=0:raise ValueError('Zero-length span')
         vfilter=f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(in_w-1080)*{sp.get('focus_x',0.5)}:(in_h-1920)/2,fps={fps},setsar=1"
+        if sp.get('zoom',1)!=1 or sp.get('focus_y',.5)!=.5:
+            ww=round(1080*sp.get('zoom',1)/2)*2;hh=round(1920*sp.get('zoom',1)/2)*2
+            vfilter=f"scale={ww}:{hh}:force_original_aspect_ratio=increase,crop=1080:1920:(in_w-1080)*{sp.get('focus_x',.5)}:(in_h-1920)*{sp.get('focus_y',.5)},fps={fps},setsar=1"
+        if sp['kind']=='host' and p.get('host_framing'):
+            framing=p['host_framing'];zoom=framing.get('zoom',1)
+            if not 1<=zoom<=3 or not all(0<=framing.get(k,.5)<=1 for k in ('crop_x','crop_y')):raise ValueError('Invalid host framing')
+            ww=round(1080*zoom/2)*2;hh=round(1920*zoom/2)*2
+            vfilter=f"scale={ww}:{hh},crop=1080:1920:(in_w-1080)*{framing.get('crop_x',.5)}:(in_h-1920)*{framing.get('crop_y',.5)},fps={fps},setsar=1"
+        elif sp['kind']=='broll' and sp.get('media_type')!='image' and not sp.get('zoom'):
+            vm=next(x for x in probe(fp,sp['path'])['streams'] if x['codec_type']=='video')
+            if int(vm['width'])>int(vm['height']):
+                vfilter=f"split=2[bg][fg];[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2[blur];[fg]scale=1080:-2[front];[blur][front]overlay=(W-w)/2:(H-h)/2,fps={fps},setsar=1"
         # Cache only if source stat, rendering settings, and span exactly match.
         key=hashlib.sha256(json.dumps([sp,Path(sp['path']).stat().st_mtime_ns,frames,vfilter],sort_keys=True).encode()).hexdigest()[:12]
         part=parts/f'{i:03}-{key}.mp4';outputs.append(part)
+        def valid_picture(path,count):
+            try:
+                m=probe(fp,path);v=next(s for s in m['streams'] if s['codec_type']=='video')
+                return int(v.get('nb_frames',0))==count and abs(float(v.get('duration',m['format']['duration']))-count/fps)<.08
+            except (RuntimeError,ValueError,KeyError,StopIteration):return False
+        if part.exists() and not valid_picture(part,frames):
+            rejected=parts/'rejected';rejected.mkdir(exist_ok=True)
+            if (rejected/part.name).exists():raise RuntimeError('Repeated invalid cache; inspect before retrying')
+            part.rename(rejected/part.name)
         if not part.exists():
             input_args=['-loop','1','-framerate',fps,'-i',sp['path']] if sp.get('media_type')=='image' else ['-ss',sp['source_in'],'-i',sp['path']]
-            run([ff,'-hide_banner','-loglevel','error','-y',*input_args,'-an','-vf',vfilter,'-frames:v',frames,'-c:v','libx264','-preset','veryfast','-crf','19','-threads','2','-pix_fmt','yuv420p',part])
+            pending=part.with_name(part.stem+'.pending.mp4')
+            run([ff,'-hide_banner','-loglevel','error','-y',*input_args,'-an','-vf',vfilter,'-frames:v',frames,'-c:v','libx264','-preset','veryfast','-crf','19','-threads','2','-pix_fmt','yuv420p',pending])
+            if not valid_picture(pending,frames):raise RuntimeError('Picture segment incomplete: '+str(pending))
+            pending.replace(part)
         print(f'Picture {i+1}/{len(spans)} ready',flush=True)
     listing=parts/'concat.txt';listing.write_text('\n'.join("file '"+v.as_posix().replace("'","'\\''")+"'" for v in outputs),encoding='utf-8')
     visual=parts/'visual.mp4';run([ff,'-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',listing,'-c','copy',visual])
+    if not valid_picture(visual,total):raise RuntimeError('Concatenated video stream is incomplete; refusing final export')
     ass_path=ass.as_posix().replace(':','\\:');fonts=Path(p['style']['fonts_dir']).as_posix().replace(':','\\:')
     run([ff,'-hide_banner','-loglevel','error','-y','-i',visual,'-i',master,'-map','0:v:0','-map','1:a:0','-vf',f"ass='{ass_path}':fontsdir='{fonts}'",'-t',end,'-c:v','libx264','-preset','veryfast','-crf','18','-threads','2','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out])
     actual=probe(fp,out)
     if abs(float(actual['format']['duration'])-end)>0.08:raise RuntimeError('Rendered duration mismatch')
+    if not valid_picture(out,total):raise RuntimeError('Final video stream/frame count mismatch; audio duration is not sufficient')
     run([ff,'-hide_banner','-v','error','-i',out,'-f','null',os.devnull])
     sha=hashlib.sha256(out.read_bytes()).hexdigest()
     review={'video':str(out),'sha256':sha,'plan_sha256':hashlib.sha256(planfile.read_bytes()).hexdigest(),'duration':end,'technical':'pass','frame_review':'not_done','continuous_playback':'not_done','listening':'not_done','user_feedback':'not_done','note':'Original speech retained. No BGM added. Font fallback explicitly recorded in plan.','spans':spans}

@@ -9,8 +9,8 @@
 - `style`：模板中的字体、标题、身份、位置；字体路径必须实际存在。
 - `captions`：start/end/text/timing_basis。成片秒数，严格有序、不重叠，每条≤13字符且宽≤970；按词时间切，不按字符平均分配冒充精确对齐。
 - `assets`：ID映射到path/type及出处；type=image时按指定时长显示，视频不得超出素材源时长。
-- `broll`：start/end/asset_id/source_in/focus_x/label/reason。不重叠；focus_x在0–1；固定当前竖屏scale-fill裁切。
-- `source_time_map`：气口粗剪后附映射，当前source必须改为rough片；不能把原片时钟直接塞入成片配置。
+- `broll`：start/end/asset_id/source_in/focus_x/label/reason。不重叠；focus_x在0–1；固定当前竖屏scale-fill裁切。多版本批次另用 `scene_group_id`（意群编号，跨版本对齐同一内容）与 `special_reuse_reason`（例外复用理由，空为普通镜头）。
+- `speed`：本版口播变速倍率，默认 1；`source_time_map`：气口粗剪/变速后附映射，当前source必须改为rough片；不能把原片时钟直接塞入成片配置。
 
 ```text
 python scripts/transcribe.py "/media/原片.mp4" "/work/项目/analysis/transcript.raw.json" --model small
@@ -26,3 +26,28 @@ renderer输出：MP4、旁边的review.json、editing/内ASS/SRT、picture-cache
 当前渲染器：1080×1920/30fps、硬切、源讲话整轨、B-roll覆盖、标题字幕；任意重排/变速不支持。气口删减需先经natural_pause_cut及remap_plan，或由原生编辑器以保留区间完成。没有听审则不执行删减。输出路径建议避免单引号等FFmpeg滤镜特殊字符；不要为绕开路径问题修改源文件名，改用正常的项目输出路径。
 
 仅Python语法通过不足以验证，见测试记录中的真实解码与时间映射检查。参考渲染器已在Windows执行；macOS/Linux仅做便携路径设计，需目标环境预览验证，不宣称所有平台已实测。
+# v2.1 完整交付与扩展字段
+
+以下在现有计划字段之上使用：
+
+- `original_source`、`original_speed_multiplier`、`source_time_map`：原片、已执行的速度和时间映射；工作底片已经变速时，渲染器 `speed` 仍为1。
+- `host_framing: {"zoom": 1.25, "crop_x": 0.5, "crop_y": 0.92}`：仅在明确要求调整构图时设置；缩放1–3、位置0–1，示例值不是通用预设。先检查真实脸部和手势范围。
+- `context_notes: [{"start": 10, "end": 15, "text": "报道日期或数据口径", "y": 1400, "size": 30}]`：需要时添加准确的日期/口径注释，不代替正文校核。
+- B-roll `zoom`、`focus_x`、`focus_y` 支持按实际主体裁切。未指定裁切时，横屏视频默认完整宽度置于模糊背景之上；避免将横屏人物硬裁掉。
+- `scene_group_id` 与 `special_reuse_reason` 见[多版本去重](multi-version-broll.md)。
+
+生成封面（底图与字体由执行环境提供，不随包分发）：
+
+```text
+python scripts/make_cover.py --base "/media/1封面.jpg" --font "/fonts/XiMoSongSC-Heavy.otf" --up "标题上行" --down "标题下行" --out "/work/封面.jpg"
+```
+
+包装母版已包含原声、字幕及B-roll，尚无配乐和首帧封面。按实际源帧率输出，再完成交付：
+
+```text
+python scripts/finalize_delivery.py --master "/work/master.mp4" --cover "/work/封面.jpg" --music "/music/bgm.wav" --output "/delivery/标题.mp4" --backup "/work/标题_备份_无BGM无封面.mp4" --music-below-db 14
+```
+
+可追加 `--ffmpeg` / `--ffprobe` 完整路径；用户指定原曲直加时使用 `--music-mode original`，不执行默认淡入淡出和限幅。音乐长度不足先单独做好并复查循环，脚本不会悄悄硬拼。无配乐省略 `--music`，无首帧封面省略 `--cover`。新文件路径不能与母版或已有输出冲突。
+
+报告中的解码、时长、帧数只是技术检查；实际首两帧、声音峰值、同步与听感仍需检查。备份通过文件链接或复制复用母版，不再次编码。当前辅助工具不创建剪映原生草稿。
