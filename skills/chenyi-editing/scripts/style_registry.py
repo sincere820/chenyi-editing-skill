@@ -3,19 +3,26 @@ import argparse, copy, json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]/'styles'
-def load_style(style_id=None):
+def load_style(style_id=None, allow_draft=False):
     registry=json.loads((ROOT/'index.json').read_text(encoding='utf-8'))
     wanted=style_id or registry['default_style']
-    matches=[row for row in registry['styles'] if row['id']==wanted]
+    token=str(wanted).strip().casefold()
+    matches=[row for row in registry['styles'] if token in {str(x).strip().casefold() for x in [row['id'],row['name'],*row.get('aliases',[])]}]
     if len(matches)!=1:raise ValueError('Unknown or duplicate style ID: '+wanted)
     row=matches[0]
-    if row['status']!='active':raise ValueError('Style is not active: '+wanted)
+    if row['status'] not in ['active','legacy'] and not (allow_draft and row['status']=='draft'):raise ValueError('Style is not active: '+wanted)
     path=(ROOT/row['profile']).resolve()
     if ROOT.resolve() not in path.parents:raise ValueError('Profile must stay in styles folder')
     return row,json.loads(path.read_text(encoding='utf-8'))
 
 def apply_style(plan, row, profile):
     old=plan['style'];new=copy.deepcopy(profile['style'])
+    if new.get('engine')=='registered_native_multifont':
+        if len(old['title_lines'])!=len(new['title_lines']):raise ValueError('Map title text explicitly')
+        for a,b in zip(new['title_lines'],old['title_lines']):a['text']=b['text']
+        new['text_bindings']=copy.deepcopy(old.get('text_bindings',{}))
+        result=copy.deepcopy(plan);result.update(style=new,style_id=row['id'],style_name=row['name'],style_version=row['version'],style_profile=copy.deepcopy(profile))
+        return result
     for key in ['font_file','fonts_dir','font_family']:
         if key in old:new[key]=old[key]
     if len(old['title_lines'])!=len(new['title_lines']):

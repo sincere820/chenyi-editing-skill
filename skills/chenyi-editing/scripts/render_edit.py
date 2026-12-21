@@ -71,13 +71,24 @@ def subtitles(plan,spans,duration,path):
     path.with_suffix('.srt').write_text('\n'.join(srt),encoding='utf-8')
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('plan');ap.add_argument('--output',required=True);ap.add_argument('--end',type=float);ap.add_argument('--check-only',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('plan');ap.add_argument('--output',required=True);ap.add_argument('--end',type=float);ap.add_argument('--check-only',action='store_true');ap.add_argument('--allow-draft-style',action='store_true');args=ap.parse_args()
     planfile=Path(args.plan).resolve();p=json.loads(planfile.read_text(encoding='utf-8-sig'))
     base=planfile.parent
     def resolve(value):return str((base/Path(value)).resolve())
     p['source']=resolve(p['source'])
     for asset in p['assets'].values():asset['path']=resolve(asset['path'])
-    for key in ['font_file','fonts_dir']:p['style'][key]=resolve(p['style'][key])
+    registered=p['style'].get('engine')=='registered_native_multifont'
+    if not registered:
+        for key in ['font_file','fonts_dir']:p['style'][key]=resolve(p['style'][key])
+    else:
+        from style_registry import load_style, ROOT
+        from native_style_renderer import resolve_fonts
+        selected,current=load_style(p.get('style_id') or p.get('style_name'),allow_draft=args.allow_draft_style)
+        profile=p.get('style_profile',current)
+        if profile['style_id']!=selected['id']:raise ValueError('Style snapshot does not match selected style')
+        if profile['version']!=current['version']:raise ValueError('Old style snapshot: preserve old project and render with its matching asset package; do not silently upgrade')
+        resolve_fonts(profile)
+        registered_profile_path=ROOT/selected['profile']
     for key in ['ffmpeg','ffprobe']:
         value=p['tools'][key]
         p['tools'][key]=shutil.which(value) or resolve(value)
@@ -116,7 +127,11 @@ def main():
     if cursor<total:spans.append({'kind':'host','start':cursor/fps,'end':end,'source_in':cursor/fps,'path':str(master)})
     out=Path(args.output).resolve();folder=out.parent;folder.mkdir(parents=True,exist_ok=True)
     editing=folder/'editing';editing.mkdir(exist_ok=True)
-    ass=editing/(out.stem+'.ass');subtitles(p,spans,end,ass)
+    ass=editing/(out.stem+'.ass')
+    if not registered:subtitles(p,spans,end,ass)
+    else:
+        srt='\n'.join(f"{i+1}\n{srt_time(c['start'])} --> {srt_time(min(c['end'],end))}\n{c['text']}\n" for i,c in enumerate(p['captions']) if c['start']<end)
+        ass.with_suffix('.srt').write_text(srt,encoding='utf8')
     print(json.dumps({'duration':end,'spans':len(spans),'captions':sum(c['start']<end for c in p['captions'])}),flush=True)
     if args.check_only:return
     parts=folder/'picture-cache';parts.mkdir(exist_ok=True)
@@ -159,8 +174,12 @@ def main():
     listing=parts/'concat.txt';listing.write_text('\n'.join("file '"+v.as_posix().replace("'","'\\''")+"'" for v in outputs),encoding='utf-8')
     visual=parts/'visual.mp4';run([ff,'-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',listing,'-c','copy',visual])
     if not valid_picture(visual,total):raise RuntimeError('Concatenated video stream is incomplete; refusing final export')
-    ass_path=ass.as_posix().replace(':','\\:');fonts=Path(p['style']['fonts_dir']).as_posix().replace(':','\\:')
-    run([ff,'-hide_banner','-loglevel','error','-y','-i',visual,'-i',master,'-map','0:v:0','-map','1:a:0','-vf',f"ass='{ass_path}':fontsdir='{fonts}'",'-t',end,'-c:v','libx264','-preset','veryfast','-crf','18','-threads','2','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out])
+    if registered:
+        from native_style_renderer import composite_video
+        composite_video(p,profile,registered_profile_path,visual,master,out,folder,end,total,ff)
+    else:
+        ass_path=ass.as_posix().replace(':','\\:');fonts=Path(p['style']['fonts_dir']).as_posix().replace(':','\\:')
+        run([ff,'-hide_banner','-loglevel','error','-y','-i',visual,'-i',master,'-map','0:v:0','-map','1:a:0','-vf',f"ass='{ass_path}':fontsdir='{fonts}'",'-t',end,'-c:v','libx264','-preset','veryfast','-crf','18','-threads','2','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out])
     actual=probe(fp,out)
     if abs(float(actual['format']['duration'])-end)>0.08:raise RuntimeError('Rendered duration mismatch')
     if not valid_picture(out,total):raise RuntimeError('Final video stream/frame count mismatch; audio duration is not sufficient')

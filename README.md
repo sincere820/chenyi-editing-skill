@@ -2,9 +2,40 @@
 
 把口播原片剪成竖屏成片：语义分句、自然气口、白黄标题、胸口字幕、匹配且尽量不重复的 B-roll、身份与 AI 标识。默认本地 MP4 + 字幕 + 渲染源，需要可视化剪辑台时再使用 ChatCut。
 
-完整源码位于 [`skills/chenyi-editing/`](skills/chenyi-editing/)，遵循 [Agent Skills 格式](https://agentskills.io/specification)。当前完整流程版本 **2.1.0（2026-12-18）**。CY-001仍为默认风格，CY-002只在明确指定时启用；视觉风格版本独立管理。
+完整源码位于 [`skills/chenyi-editing/`](skills/chenyi-editing/)。当前版本 **2.3.0（2026-12-21）**，八套正式风格按名称直接调用，默认V1风格。
 
-## v2.1.0 完整升级
+## v2.3.0 本次更新
+
+- 八套正式风格：V1风格、V1升级版、V2风格、V2升级版风格、V3风格、V3升级版风格、V4风格、V5风格；包含真实渲染效果图、字体指纹、标签、阴影和原图框。
+- 多字体渲染与Windows64一键迁移工具：固定Python/Pillow环境、严格字体匹配、八图像素校验，缺字体停止而不替换。
+- 超过0.2秒气口必查处理，剪后复扫残留；保护有效发音，不把检测当听审。
+- 保留此前BGM、首帧封面、备份、交付统计及多版本B-roll去重全部规则。
+
+[八套完整索引](skills/chenyi-editing/styles/风格索引.md) · [效果图库](skills/chenyi-editing/styles/index.html) · [换机说明](skills/chenyi-editing/references/windows-style-migration.md)
+
+### 其他电脑如何同步相同效果
+
+1. 克隆或执行`git pull --ff-only`，将`skills/chenyi-editing`同步到Agent实际加载的技能目录；已有本地配置先备份并合并。
+2. 首次换机另外传输用户私有的`chenyi-editing-八套风格迁移包-Windows64-v2.3.0.zip`，解压运行`一键迁移并验证.cmd`。它包含13份字体文件、八套资源与固定运行环境。已有同名技能时安装器保留旧文件并停止，先`--check-only`再合并，保留local-config.json。
+3. 八张参考图像素验证通过后使用；原片、B-roll、BGM、封面底图、ASR服务及剪映客户端另外配置。
+
+**仅拉GitHub可获得完整技能代码和规则，但不能取得私有字体与运行环境，因此不能单靠git pull保证相同效果。** 本仓库不公开分发私人字体或账号资源。首次安装私有包后，后续拉源码更新时保留local-config.json；若字体/渲染器版本变化需重新迁移并校验。同一固定环境已通过目录隔离模拟验证，不宣称所有电脑或剪映原生逐像素一致。
+
+以下为历史更新记录，以本段2.3.0说明为准。
+
+## v2.2.2 气口补扫（本地更新）
+
+超过0.2秒气口必须处理。初筛扩大到0.18秒，取消小于0.15秒不动的漏口门槛；实剪后输出超过0.2秒残留清单。有声呼吸与真实发音另复核，未核查不当完成。原风格迁移包仍冻结2.2.1；换机时另同步最新技能规则，保留local-config.json。
+
+## v2.2.1 Windows64风格迁移（本地更新）
+
+增加私有迁移包构建、一键离线验证与安装。字体从用户本地缓存/文件导出，运行环境固定，禁用旧盘符回退并比较四套渲染像素。[迁移规则](skills/chenyi-editing/references/windows-style-migration.md) · [模拟验证](validation/v2.2.1-migration-local.md)。公开GitHub不包含字体二进制；仅拉取技能不足以取得完整私有资源。
+
+## v2.2.0 四套正式风格（本地更新）
+
+按用户确认名称直接调用真实字体和模板；新增多字体渲染入口、原图框、阴影UI参数和实际效果图。[新风格索引](skills/chenyi-editing/styles/index.html) · [四套规则](skills/chenyi-editing/references/four-confirmed-styles.md) · [本地验证](validation/v2.2.0-local.md)。当前本地更新尚未发布，GitHub main/旧版本ZIP不自动包含这次修改。
+
+## v2.1.0 历史完整升级
 
 本次将去气口与微停顿、Auto-Editor、指定变速、白黄柔阴影封面、实测BGM、首帧封面、无BGM无封面备份、热点证据与时间口径、联系方式水印、单文案多版本去重统一入库。原片不动；正式目录只放MP4，每条交付说明B-roll段数和覆盖率。新工具支持封面生成和混音/备份，渲染器增加人物构图、横屏完整主体、缓存完整性与视频流帧数检查。
 
@@ -109,7 +140,7 @@ python scripts/init_project.py --source "/media/原片.mp4" --project "/work/新
 
 ## 风格索引
 
-默认 **CY-001｜陈一经典口播**：白黄常驻标题、粗宋单行胸口字幕、100%黑影、自然气口。CY-002为可选底部大字幕样式，须明确指定才启用；后续新风格从未占用编号递增登记。
+默认 **V1风格｜CY-011**，保持原默认视觉。其余主选项为V1升级版（CY-012）、V2风格（CY-013）、V2升级版风格（CY-014），按名称调用。旧CY-001/002保留历史兼容，不覆盖旧项目。
 
 [查看带图风格索引](skills/chenyi-editing/styles/风格索引.md) · [风格参数](skills/chenyi-editing/styles/CY-001-陈一经典口播/profile.json)
 
@@ -141,3 +172,7 @@ python tools/validate_skill.py
 **尚未添加开源许可证。** 公开仓库和可一键安装不等于获得开源许可。是否采用开源许可证由所有者另行决定；第三方工具、模型、字体与媒体遵循各自条件。详见 [版权与依赖说明](RIGHTS.md)。
 
 仓库不含原片、真人截图、素材库、字体、模型、账号或用户机器配置。
+
+## 八套正式风格（v2.3.0，本地）
+
+2026-12-21用户已确认八套，按名称直接调用，默认V1不变。见[正式调用表](skills/chenyi-editing/references/eight-confirmed-styles.md)、[风格图库](skills/chenyi-editing/styles/index.html)和[Windows64迁移](skills/chenyi-editing/references/windows-style-migration.md)。公开源码不含私有字体；完整换机需要私有八套迁移包。

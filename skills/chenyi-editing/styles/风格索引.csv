@@ -1,3 +1,11 @@
-﻿id,name,version,status,folder,profile,preview,description
-CY-001,陈一经典口播,2.0.0,active,CY-001-陈一经典口播,CY-001-陈一经典口播/profile.json,CY-001-陈一经典口播/CY-001-效果图.jpg,手剪样片衍生：白黄双行常驻标题、粗宋胸口字幕、100%黑影、自然气口、丰富且不重复的语义B-roll
-CY-002,陈一底部大字幕,1.0.0,active,CY-002-陈一底部大字幕,CY-002-陈一底部大字幕/profile.json,CY-002-陈一底部大字幕/CY-002-效果图.jpg,白＋浅黄双行标题、下置大字幕、横排身份条；版式可执行，原字由字体未定位时使用明确标注的思源宋体回退。仅明确指定时启用。
+﻿id,name,version,status,visibility,folder,profile,preview,description
+CY-011,V1风格,1.0.0,active,primary,CY-011-V1风格,CY-011-V1风格/profile.json,CY-011-V1风格/CY-011-效果图.jpg,既有默认风格：永胜粗宋白黄标题、思源粗宋字幕、左下竖式身份、右侧AI说明，无额外图框。
+CY-012,V1升级版,1.0.0,active,primary,CY-012-V1升级版,CY-012-V1升级版/profile.json,CY-012-V1升级版/CY-012-效果图.jpg,V1原文字体系与位置，加真实金色几何图框。
+CY-013,V2风格,1.0.0,active,primary,CY-013-V2风格,CY-013-V2风格/profile.json,CY-013-V2风格/CY-013-效果图.jpg,原V5：思源特黑白黄标题、三极极宋字幕、俪金黑斜体姓名、美玲体横排身份，无额外图框。
+CY-014,V2升级版风格,1.0.0,active,primary,CY-014-V2升级版风格,CY-014-V2升级版风格/profile.json,CY-014-V2升级版风格/CY-014-效果图.jpg,原V7：V2原文字体系与位置，加真实黑色纹理图框。
+CY-001,陈一经典口播,2.0.0,legacy,legacy,CY-001-陈一经典口播,CY-001-陈一经典口播/profile.json,CY-001-陈一经典口播/CY-001-效果图.jpg,手剪样片衍生：白黄双行常驻标题、粗宋胸口字幕、100%黑影、自然气口、丰富且不重复的语义B-roll
+CY-002,陈一底部大字幕,1.0.0,legacy,legacy,CY-002-陈一底部大字幕,CY-002-陈一底部大字幕/profile.json,CY-002-陈一底部大字幕/CY-002-效果图.jpg,白＋浅黄双行标题、下置大字幕、横排身份条；版式可执行，原字由字体未定位时使用明确标注的思源宋体回退。仅明确指定时启用。
+CY-015,V3风格,1.0.0,active,primary,CY-015-V3风格,CY-015-V3风格/profile.json,CY-015-V3风格/CY-015-效果图.jpg,白青宋体标题，中文/英文姓名，竖分隔线与横排身份；无额外图框。
+CY-016,V3升级版风格,1.0.0,active,primary,CY-016-V3升级版风格,CY-016-V3升级版风格/profile.json,CY-016-V3升级版风格/CY-016-效果图.jpg,V3文字体系，加原蓝色星空湖面背景及柔边蒙版。
+CY-017,V4风格,1.0.0,active,primary,CY-017-V4风格,CY-017-V4风格/profile.json,CY-017-V4风格/CY-017-效果图.jpg,字由简宋标题、永胜粗宋字幕、三极湘乡体身份；原蓝白星光上下边框。
+CY-018,V5风格,1.0.0,active,primary,CY-018-V5风格,CY-018-V5风格/profile.json,CY-018-V5风格/CY-018-效果图.jpg,永胜粗宋标题、三极宋黑体超粗字幕、斜分隔线身份；原深蓝金色山线边框。

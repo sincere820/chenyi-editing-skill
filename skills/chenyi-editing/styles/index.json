@@ -1,31 +1,166 @@
 {
-  "schema_version": 1,
-  "default_style": "CY-001",
+  "schema_version": 2,
+  "default_style": "CY-011",
   "styles": [
+    {
+      "id": "CY-011",
+      "name": "V1风格",
+      "aliases": [
+        "V1",
+        "默认风格",
+        "默认",
+        "经典默认风格"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-011-V1风格",
+      "profile": "CY-011-V1风格/profile.json",
+      "preview": "CY-011-V1风格/CY-011-效果图.jpg",
+      "description": "既有默认风格：永胜粗宋白黄标题、思源粗宋字幕、左下竖式身份、右侧AI说明，无额外图框。"
+    },
+    {
+      "id": "CY-012",
+      "name": "V1升级版",
+      "aliases": [
+        "V1升级版风格",
+        "V1升级"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-012-V1升级版",
+      "profile": "CY-012-V1升级版/profile.json",
+      "preview": "CY-012-V1升级版/CY-012-效果图.jpg",
+      "description": "V1原文字体系与位置，加真实金色几何图框。"
+    },
+    {
+      "id": "CY-013",
+      "name": "V2风格",
+      "aliases": [
+        "V2",
+        "原V5风格"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-013-V2风格",
+      "profile": "CY-013-V2风格/profile.json",
+      "preview": "CY-013-V2风格/CY-013-效果图.jpg",
+      "description": "原V5：思源特黑白黄标题、三极极宋字幕、俪金黑斜体姓名、美玲体横排身份，无额外图框。"
+    },
+    {
+      "id": "CY-014",
+      "name": "V2升级版风格",
+      "aliases": [
+        "V2升级版",
+        "V2升级",
+        "原V7风格"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-014-V2升级版风格",
+      "profile": "CY-014-V2升级版风格/profile.json",
+      "preview": "CY-014-V2升级版风格/CY-014-效果图.jpg",
+      "description": "原V7：V2原文字体系与位置，加真实黑色纹理图框。"
+    },
     {
       "id": "CY-001",
       "name": "陈一经典口播",
       "version": "2.0.0",
-      "status": "active",
+      "status": "legacy",
       "folder": "CY-001-陈一经典口播",
       "profile": "CY-001-陈一经典口播/profile.json",
       "preview": "CY-001-陈一经典口播/CY-001-效果图.jpg",
-      "description": "手剪样片衍生：白黄双行常驻标题、粗宋胸口字幕、100%黑影、自然气口、丰富且不重复的语义B-roll"
+      "description": "手剪样片衍生：白黄双行常驻标题、粗宋胸口字幕、100%黑影、自然气口、丰富且不重复的语义B-roll",
+      "visibility": "legacy"
     },
     {
       "id": "CY-002",
       "name": "陈一底部大字幕",
       "version": "1.0.0",
-      "status": "active",
+      "status": "legacy",
       "folder": "CY-002-陈一底部大字幕",
       "profile": "CY-002-陈一底部大字幕/profile.json",
       "preview": "CY-002-陈一底部大字幕/CY-002-效果图.jpg",
-      "description": "白＋浅黄双行标题、下置大字幕、横排身份条；版式可执行，原字由字体未定位时使用明确标注的思源宋体回退。仅明确指定时启用。"
+      "description": "白＋浅黄双行标题、下置大字幕、横排身份条；版式可执行，原字由字体未定位时使用明确标注的思源宋体回退。仅明确指定时启用。",
+      "visibility": "legacy"
+    },
+    {
+      "id": "CY-015",
+      "name": "V3风格",
+      "aliases": [
+        "V3"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-015-V3风格",
+      "profile": "CY-015-V3风格/profile.json",
+      "preview": "CY-015-V3风格/CY-015-效果图.jpg",
+      "description": "白青宋体标题，中文/英文姓名，竖分隔线与横排身份；无额外图框。"
+    },
+    {
+      "id": "CY-016",
+      "name": "V3升级版风格",
+      "aliases": [
+        "V3升级版"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-016-V3升级版风格",
+      "profile": "CY-016-V3升级版风格/profile.json",
+      "preview": "CY-016-V3升级版风格/CY-016-效果图.jpg",
+      "description": "V3文字体系，加原蓝色星空湖面背景及柔边蒙版。"
+    },
+    {
+      "id": "CY-017",
+      "name": "V4风格",
+      "aliases": [
+        "V4"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-017-V4风格",
+      "profile": "CY-017-V4风格/profile.json",
+      "preview": "CY-017-V4风格/CY-017-效果图.jpg",
+      "description": "字由简宋标题、永胜粗宋字幕、三极湘乡体身份；原蓝白星光上下边框。"
+    },
+    {
+      "id": "CY-018",
+      "name": "V5风格",
+      "aliases": [
+        "V5"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-018-V5风格",
+      "profile": "CY-018-V5风格/profile.json",
+      "preview": "CY-018-V5风格/CY-018-效果图.jpg",
+      "description": "永胜粗宋标题、三极宋黑体超粗字幕、斜分隔线身份；原深蓝金色山线边框。"
     }
   ],
   "selection_policy": {
-    "unspecified": "CY-001",
-    "alternate_style_requires_explicit_user_selection": true,
-    "new_registration_changes_default": false
-  }
+    "unspecified": "CY-011",
+    "default_name": "V1风格",
+    "names_and_aliases_are_callable": true,
+    "historical_video_versions_are_not_style_names": true,
+    "legacy_ids_only_when_explicit": true,
+    "default_visual_direction_unchanged": true
+  },
+  "primary_style_ids": [
+    "CY-011",
+    "CY-012",
+    "CY-013",
+    "CY-014",
+    "CY-015",
+    "CY-016",
+    "CY-017",
+    "CY-018"
+  ],
+  "candidate_style_ids": []
 }

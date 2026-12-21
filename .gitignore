@@ -12,3 +12,4 @@ skills-lock.json
 *.wav
 *.otf
 *.ttf
+**/local-config.json

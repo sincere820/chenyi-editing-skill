@@ -1,0 +1,518 @@
+{
+  "schema_version": 2,
+  "style_id": "CY-016",
+  "name": "V3升级版风格",
+  "version": "1.0.0",
+  "identity_owner": "禹橙",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "viewport": [
+    0,
+    0,
+    1080,
+    1920
+  ],
+  "frame": {
+    "kind": "native_mask_overlay",
+    "composition_mode": "overlay_full_frame",
+    "asset": "../assets/CY-016-native-frame-overlay.png"
+  },
+  "decorations": [
+    {
+      "asset": "../assets/CY-016-divider-overlay.png",
+      "source_materials": [
+        {
+          "source": "C:\\Users\\爱喝哇哈哈\\AppData\\Local\\JianyingPro\\User Data\\Cache\\artistEffect\\7073403880217775390\\bf067e3f110304d26bf6c8305d36a842\\singleImage.png",
+          "sha256": "f13077e1cd9b5d781c9c621b1ba74c9c97b681a962de3df08516ba0202ec7d4a",
+          "asset": "../assets/CY-016-divider-source.png",
+          "native_clip": {
+            "alpha": 1.0,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 90.0,
+            "rotation3d": [],
+            "scale": {
+              "x": 0.171711098497341,
+              "y": 0.171711098497341
+            },
+            "transform": {
+              "x": -0.2742620632811138,
+              "y": -0.5303550973654065
+            }
+          },
+          "local_sticker_basis_px": 720,
+          "calibration": "local preview scale, not a native-engine guarantee"
+        }
+      ]
+    }
+  ],
+  "font_resources": {
+    "思源粗宋": {
+      "effect_id": "6807742980271641102",
+      "filename": "SourceHanSerifCN-Heavy.otf",
+      "sha256": "115ee030d66716f7294f82c0c3e63f405a25c74a75705ba7e79fad42114b04de",
+      "redistribution": "Private font file; not bundled into public skill source."
+    },
+    "Aa研宋": {
+      "effect_id": "7130644288047682085",
+      "filename": "Aa研宋.ttf",
+      "sha256": "bc9cadc3746b487cd0c9bfe7141ef8c4b9456f9b33bd9ba8413c8fdd8becbdef",
+      "redistribution": "Private font file; not bundled into public skill source."
+    },
+    "字由永胜粗宋": {
+      "effect_id": "7504930745677253915",
+      "filename": "font.ttf",
+      "sha256": "b2473931ca2c8d72c808800f194c8dc146c8ad9384fd879ec5e80f241546f824",
+      "redistribution": "Private font file; not bundled into public skill source."
+    },
+    "HarmonyOS Sans SC Bold": {
+      "effect_id": "7265594890002633272",
+      "filename": "HarmonyOS_Sans_SC_Bold.ttf",
+      "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01",
+      "redistribution": "Private font file; not bundled into public skill source."
+    }
+  },
+  "text_layers": [
+    {
+      "role": "identity",
+      "binding": "name",
+      "text": "禹橙",
+      "font_key": "思源粗宋",
+      "size_px": 55.91355995043617,
+      "center": [
+        282.52416313369565,
+        1450.9757104964906
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#00CDE5"
+      ],
+      "max_width_px": 1050,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "2CB9FC36-525D-4c28-82D7-2E5939AC87D7",
+      "native_segment_id": "F1AB90CA-1F1A-42ef-8068-543F5DE5A82E"
+    },
+    {
+      "role": "identity",
+      "binding": "english_name",
+      "text": "Yu cheng",
+      "font_key": "思源粗宋",
+      "size_px": 30.765533985249515,
+      "center": [
+        289.37214567741404,
+        1505.6296806872379
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#00CDE5"
+      ],
+      "max_width_px": 1050,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "861A1009-8B1C-4504-B755-9F8945495FE8",
+      "native_segment_id": "27118537-166A-447d-9879-E4984F9429F8"
+    },
+    {
+      "role": "identity",
+      "binding": "platform",
+      "text": "红人聚平台 董事长",
+      "font_key": "Aa研宋",
+      "size_px": 41.12051954000153,
+      "center": [
+        579.3183560976901,
+        1446.6264003809547
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "15476F51-CA3E-416c-BEE4-CD55EF75193D",
+      "native_segment_id": "6F619F67-682B-42da-8B88-035C29EFB094"
+    },
+    {
+      "role": "identity",
+      "binding": "service",
+      "text": "赋能企业商业AI化破局增长",
+      "font_key": "Aa研宋",
+      "size_px": 41.12051954000153,
+      "center": [
+        648.5366837731933,
+        1495.8243883926025
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "82C25DFC-2594-497c-806A-8FDA9BF180E5",
+      "native_segment_id": "1960E797-33E6-498d-A6C3-02161E52A6E1"
+    },
+    {
+      "role": "title",
+      "binding": "title",
+      "text": "标题的模板\n标题模板标题模版",
+      "font_key": "字由永胜粗宋",
+      "size_px": 105.9843067504215,
+      "center": [
+        540.0,
+        234.75589370727548
+      ],
+      "line_spacing": 0.27,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF",
+        "#00CDE5"
+      ],
+      "max_width_px": 980,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "BADBB5A3-F0BF-41a8-98C0-0A879C88EB28",
+      "native_segment_id": "75CB77E7-759B-49d6-971E-9BC5F4D3FF07"
+    },
+    {
+      "role": "footer",
+      "binding": "footer",
+      "text": "个人观点 仅供参考\n无不良引导",
+      "font_key": "HarmonyOS Sans SC Bold",
+      "size_px": 43.34849498327761,
+      "center": [
+        540.0,
+        1867.9712390899658
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "opacity": 0.8,
+      "shadow": {
+        "enabled": false,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "2027B98C-E2F6-46e7-9657-75EE43A8D52C",
+      "native_segment_id": "5C6E4954-5353-4466-BF8D-8DF1042F72D9"
+    },
+    {
+      "role": "vertical",
+      "binding": "vertical",
+      "text": "此\n视\n频\n借\n助\n了\nAI\n技\n术",
+      "font_key": "HarmonyOS Sans SC Bold",
+      "size_px": 42.62228718917389,
+      "center": [
+        1008.65984277436,
+        1670.6835309135254
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "opacity": 0.851063829787234,
+      "shadow": {
+        "enabled": false,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "ACE5FCCF-86C3-4a02-A851-6C3F24526709",
+      "native_segment_id": "1D9E91DF-AB49-4b39-A9D3-EA80D1171F40"
+    },
+    {
+      "role": "caption",
+      "binding": "caption",
+      "text": "不同段位的有钱人",
+      "font_key": "思源粗宋",
+      "size_px": 91.35,
+      "center": [
+        540.0,
+        1248.1701030927838
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 980,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "DC77CA0A-70E8-4be8-BED0-F93574AFFD59",
+      "native_segment_id": "A16C9211-0A0E-48e5-A138-15BADD6BBC03"
+    }
+  ],
+  "native_template_file": "native-template.json",
+  "source_composition": {
+    "image_layers": [
+      {
+        "source": "D:\\禹橙IP剪辑风格\\背景\\huaban-7002038963.jpg",
+        "sha256": "c34e1f19c8f6abed6b739d0340fc4c768a1094184160963299f0708dcbeff9e4",
+        "asset": "../assets/CY-016-huaban-7002038963.jpg",
+        "native_clip": {
+          "alpha": 1.0,
+          "flip": {
+            "horizontal": false,
+            "vertical": false
+          },
+          "rotation": 0.0,
+          "rotation3d": [],
+          "scale": {
+            "x": 1.1881771894093687,
+            "y": 1.1881771894093687
+          },
+          "transform": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "native_material_id": "321AA123-2889-42d4-9AE5-E5CDBC672A69",
+        "render_size": [
+          1283,
+          1922
+        ],
+        "masks": [
+          {
+            "native": {
+              "aspectRatio": 1.0,
+              "centerX": -0.05827955141278718,
+              "centerY": -0.606407302972351,
+              "expansion": 0.0,
+              "feather": 0.51,
+              "height": 0.0,
+              "invert": true,
+              "rotation": 0.0,
+              "roundCorner": 0.0,
+              "width": 0.5
+            },
+            "local_boundary_y": 1542.7574181564294,
+            "local_feather_px": 490.11,
+            "note": "Local linear-mask equivalent; native feather pixels not GUI-validated."
+          }
+        ]
+      },
+      {
+        "source": "D:\\禹橙IP剪辑风格\\背景\\huaban-7002038963.jpg",
+        "sha256": "c34e1f19c8f6abed6b739d0340fc4c768a1094184160963299f0708dcbeff9e4",
+        "asset": "../assets/CY-016-huaban-7002038963.jpg",
+        "native_clip": {
+          "alpha": 1.0,
+          "flip": {
+            "horizontal": false,
+            "vertical": false
+          },
+          "rotation": 0.0,
+          "rotation3d": [],
+          "scale": {
+            "x": 1.1881771894093687,
+            "y": 1.1881771894093687
+          },
+          "transform": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "native_material_id": "FF6C4274-5051-4752-8D40-1CF6613435D1",
+        "render_size": [
+          1283,
+          1922
+        ],
+        "masks": [
+          {
+            "native": {
+              "aspectRatio": 1.0,
+              "centerX": -0.05485134250615249,
+              "centerY": 0.7437070696830712,
+              "expansion": 0.0,
+              "feather": 0.8,
+              "height": 0.0,
+              "invert": false,
+              "rotation": 0.0,
+              "roundCorner": 0.0,
+              "width": 0.5
+            },
+            "local_boundary_y": 245.29750603456853,
+            "local_feather_px": 768.8000000000001,
+            "note": "Local linear-mask equivalent; native feather pixels not GUI-validated."
+          }
+        ]
+      }
+    ],
+    "sticker_layers": [
+      {
+        "source": "C:\\Users\\爱喝哇哈哈\\AppData\\Local\\JianyingPro\\User Data\\Cache\\artistEffect\\7073403880217775390\\bf067e3f110304d26bf6c8305d36a842\\singleImage.png",
+        "sha256": "f13077e1cd9b5d781c9c621b1ba74c9c97b681a962de3df08516ba0202ec7d4a",
+        "asset": "../assets/CY-016-divider-source.png",
+        "native_clip": {
+          "alpha": 1.0,
+          "flip": {
+            "horizontal": false,
+            "vertical": false
+          },
+          "rotation": 90.0,
+          "rotation3d": [],
+          "scale": {
+            "x": 0.171711098497341,
+            "y": 0.171711098497341
+          },
+          "transform": {
+            "x": -0.2742620632811138,
+            "y": -0.5303550973654065
+          }
+        },
+        "local_sticker_basis_px": 720,
+        "calibration": "local preview scale, not a native-engine guarantee"
+      }
+    ]
+  },
+  "verification": {
+    "static": "rendered_pending_visual_review",
+    "native_gui": "not_verified",
+    "mask_feather": "local equivalent only; preserve native config for native export",
+    "animations": "native references preserved; static local renderer does not execute proprietary text animations"
+  },
+  "style": {
+    "engine": "registered_native_multifont",
+    "title_lines": [
+      {
+        "text": "",
+        "y": 170,
+        "size": 100,
+        "color": "FFFFFF"
+      },
+      {
+        "text": "",
+        "y": 290,
+        "size": 100,
+        "color": "00CDE5"
+      }
+    ],
+    "identity": [],
+    "footer": [],
+    "vertical": [],
+    "text_bindings": {}
+  },
+  "approval": {
+    "date": "2026-12-21",
+    "scope": "User approved locally rendered preview; not Jianying-native pixel equivalence"
+  }
+}

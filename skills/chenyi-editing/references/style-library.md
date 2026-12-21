@@ -2,7 +2,7 @@
 
 `styles/index.json` 是机器索引，`styles/风格索引.md` 和 `styles/index.html` 是可看图的目录。每个目录用“编号-名称”，含 profile.json、编号-效果图.jpg 和说明.md。效果图和配置必须一起维护。
 
-选择：`python scripts/style_registry.py list`；初始化时 `--style-id CY-001`。已存在项目切换：`python scripts/style_registry.py apply 原计划.json --style-id CY-002 --output 新计划.json`，只接受已登记编号，不覆盖旧计划。标题文案、字体路径、当前身份、底部/AI声明保留，位置和排版由所选风格提供；身份行数不一致要先人工映射。切换后必须重做预览。不要把他人的名字复制进项目。
+选择：先看[四套正式风格](four-confirmed-styles.md)，默认V1风格；支持正式名称、别名和已登记编号。已存在项目切换：`python scripts/style_registry.py apply 原计划.json --style-id V2风格 --output 新计划.json`，不覆盖旧计划。多字体模板使用其各角色的真实字体，不继承旧计划单字体覆盖；标题文案和显式text_bindings保留。不同身份必须显式映射。旧CY-001/002仍按其旧逻辑保持兼容。切换后必须重做预览，不复制他人身份。
 
 新增：从最接近的profile复制到新编号目录，修改真实参数，做一个人物与一个素材场景的预览、最长字幕和身份检查；保存实际效果图；再添加index.json项目。状态draft可展示但不能作为已验收默认，active才可执行。新风格不覆盖旧编号。用同一展示页可查看所有已登记风格，实际素材示例仅留在用户本地，公开包用合成示意。
 

@@ -1,6 +1,6 @@
 # 版本维护与其他agent同步
 
-仓库 `sincere820/chenyi-editing-skill` 的 `skills/chenyi-editing/` 是发布用标准来源。技能版本与视觉风格版本分开：更新流程不自动更改CY-001默认风格，也不重写已交付项目的样式快照。
+仓库 `sincere820/chenyi-editing-skill` 的 `skills/chenyi-editing/` 是发布用标准来源。技能版本与视觉风格版本分开：更新流程不自动更改用户已确认的默认视觉；2026-12-21后默认名称为V1风格（CY-011），也不重写已交付项目的样式快照。
 
 ## 小更新
 

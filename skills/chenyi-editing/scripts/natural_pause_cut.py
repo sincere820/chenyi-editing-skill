@@ -65,11 +65,11 @@ def analyze(src,args):
         useful=cut[1]-cut[0]>=args.min_cut
         suggested='review' if long or edge else ('shorten' if useful else 'keep')
         candidates.append(dict(id=f'pause-{i+1:03}',silence_start=a,silence_end=b,
-            measured_duration=b-a,proposed_action=suggested,decision='review' if useful else 'keep',
+            measured_duration=b-a,mandatory_review=b-a>.20,proposed_action=suggested,decision='review' if useful else 'keep',
             cut=cut if useful else None,reviewed=False,review_reason='',breath_types=[],
             note='Long or edge pause: retain pending review' if long or edge else 'Low level only; listening and semantics required'))
     return dict(schema_version=1,source=str(src),source_sha256=digest(src),source_duration=duration,
-        parameters=dict(db=args.db,trigger=args.trigger,retain=args.retain,skip_long=args.skip_long,guard=args.guard,min_cut=args.min_cut),
+        parameters=dict(db=args.db,trigger=args.trigger,retain=args.retain,skip_long=args.skip_long,guard=args.guard,min_cut=args.min_cut,mandatory_pause_threshold=.20),
         candidates=candidates,status='analysis_only',potential_reduction=sum(c['cut'][1]-c['cut'][0] for c in candidates if c['proposed_action']=='shorten'),
         planned_reduction=0,warning='Silence is not permission to cut. No pause has been approved automatically.')
 
@@ -77,9 +77,9 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('input');ap.add_argument('--plan');ap.add_argument('--output');ap.add_argument('--render',action='store_true')
     ap.add_argument('--ffmpeg',default='ffmpeg');ap.add_argument('--ffprobe',default='ffprobe')
-    ap.add_argument('--db',type=float,default=-35);ap.add_argument('--trigger',type=float,default=.38)
-    ap.add_argument('--retain',type=float,default=.20);ap.add_argument('--skip-long',type=float,default=1.20)
-    ap.add_argument('--guard',type=float,default=.06);ap.add_argument('--min-cut',type=float,default=.15)
+    ap.add_argument('--db',type=float,default=-35);ap.add_argument('--trigger',type=float,default=.18)
+    ap.add_argument('--retain',type=float,default=.12);ap.add_argument('--skip-long',type=float,default=1.20)
+    ap.add_argument('--guard',type=float,default=.04);ap.add_argument('--min-cut',type=float,default=.01)
     a=ap.parse_args();src=Path(a.input).resolve()
     if not all(math.isfinite(x) for x in [a.db,a.trigger,a.retain,a.skip_long,a.guard,a.min_cut]):raise ValueError('Finite parameters required')
     if min(a.trigger,a.retain,a.skip_long,a.guard,a.min_cut)<=0:raise ValueError('Positive timing parameters required')
@@ -127,9 +127,12 @@ def main():
     if abs(float(actual['format']['duration'])-expected)>.12 or int(actual_video.get('nb_frames',0))!=expected_frames:
         raise RuntimeError('Video frame count/duration mismatch; inspect output before using')
     run([a.ffmpeg,'-v','error','-i',out,'-f','null','-'])
+    rescan=analyze(out,a)
+    residual=[c for c in rescan['candidates'] if c['measured_duration']>.20]
+    write_json(out.with_suffix('.residual-pauses.json'),dict(threshold=.20,candidates=residual,status='needs_review' if residual else 'no_low_level_candidates_above_threshold',note='Low-level rescan only; voiced breathing, phoneme boundaries and local listening still require review.'))
     result=dict(schema_version=1,source=str(src),source_sha256=p['source_sha256'],output=str(out),output_sha256=digest(out),
         source_duration=video_duration,duration=expected,removed=video_duration-expected,cuts=cuts,requested_cuts=requested_cuts,source_fps=str(fps),frames=expected_frames,keep=mapping,
-        technical='pass',listening='not_done',motion_review='not_done',status='rough_cut_pending_listening')
+        technical='pass',listening='not_done',motion_review='not_done',residual_pauses_over_0_2=residual,status='rough_cut_pending_pause_review' if residual else 'rough_cut_pending_listening')
     write_json(out.with_suffix('.time-map.json'),result);print(json.dumps(result,ensure_ascii=False))
 
 if __name__=='__main__':main()

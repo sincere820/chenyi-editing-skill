@@ -1,0 +1,395 @@
+{
+  "schema_version": 2,
+  "style_id": "CY-017",
+  "name": "V4风格",
+  "version": "1.0.0",
+  "identity_owner": "禹橙",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "viewport": [
+    0,
+    0,
+    1080,
+    1920
+  ],
+  "frame": {
+    "kind": "native_mask_overlay",
+    "composition_mode": "overlay_full_frame",
+    "asset": "../assets/CY-017-native-frame-overlay.png"
+  },
+  "decorations": [],
+  "font_resources": {
+    "三极湘乡体": {
+      "effect_id": "7410300778994209289",
+      "filename": "三极湘乡体.ttf",
+      "sha256": "deb1a51405f9f0f9da505e1f779206ea21bc1cc4f41cf101fcb2e78c326a6b86",
+      "redistribution": "Private font file; not bundled into public skill source."
+    },
+    "字由简宋95": {
+      "effect_id": "7503750223118847271",
+      "filename": "font.ttf",
+      "sha256": "072c3816ef4938b23b90be72fd94284282bb7b8bbb7661f31abb823e1f0f0273",
+      "redistribution": "Private font file; not bundled into public skill source."
+    },
+    "字由点字江湖体": {
+      "effect_id": "7080097079397192228",
+      "filename": "HelloFont ID JiangHuTi.ttf",
+      "sha256": "a238c6302de19fe5a7297aa1e13ff5aa7c9984c4bfecd1f61f3843bdb6d54220",
+      "redistribution": "Private font file; not bundled into public skill source."
+    },
+    "字由永胜粗宋": {
+      "effect_id": "7504930745677253915",
+      "filename": "font.ttf",
+      "sha256": "b2473931ca2c8d72c808800f194c8dc146c8ad9384fd879ec5e80f241546f824",
+      "redistribution": "Private font file; not bundled into public skill source."
+    }
+  },
+  "text_layers": [
+    {
+      "role": "identity",
+      "binding": "name",
+      "text": "禹橙",
+      "font_key": "三极湘乡体",
+      "size_px": 56.31501387567775,
+      "center": [
+        211.90006252346512,
+        1452.2464080585837
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFDE00"
+      ],
+      "max_width_px": 1050,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "BB6205C7-6685-4df8-B659-9F9B08DD4D5E",
+      "native_segment_id": "02D27E1A-82B4-4b09-B0AB-3AF6BAFC9557"
+    },
+    {
+      "role": "identity",
+      "binding": "platform",
+      "text": "·红人聚创业者服务平台",
+      "font_key": "三极湘乡体",
+      "size_px": 36.75718457889309,
+      "center": [
+        266.6641236905409,
+        1550.8610181271265
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "99C12639-DF1F-4b95-8151-9056A52DA4F7",
+      "native_segment_id": "E9281401-50C3-49f6-B3D0-18E0B312019E"
+    },
+    {
+      "role": "identity",
+      "binding": "service",
+      "text": "·赋能企业AI四维增长",
+      "font_key": "三极湘乡体",
+      "size_px": 36.75718457889309,
+      "center": [
+        250.9682713164892,
+        1507.5073929240298
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "0527A71E-29DD-473b-B1CC-E72890689DE2",
+      "native_segment_id": "573B0A63-F195-41a6-A3D5-9F86636708F7"
+    },
+    {
+      "role": "title",
+      "binding": "title",
+      "text": "人生赚钱的意义\n给喜欢的一切投票",
+      "font_key": "字由简宋95",
+      "size_px": 104.68865507865594,
+      "center": [
+        540.0,
+        228.0345596431456
+      ],
+      "line_spacing": 0.27,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF",
+        "#FFD900"
+      ],
+      "max_width_px": 980,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "62AAF273-D019-4f7c-85D0-6B8559572A51",
+      "native_segment_id": "48A511D7-FE68-4a41-9D6F-99DC89A39B7F"
+    },
+    {
+      "role": "vertical",
+      "binding": "vertical",
+      "text": "此\n视\n频\n部\n分\n采\n用\nAI\n技\n术",
+      "font_key": "字由点字江湖体",
+      "size_px": 43.34849498327761,
+      "center": [
+        995.8968762159348,
+        746.998828312377
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "opacity": 0.8,
+      "shadow": {
+        "enabled": false,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "A9DA77EB-620D-4613-9C30-9A0100B0CEC2",
+      "native_segment_id": "2FD7C4A2-9BC0-4669-8A3D-C831CABE98C2"
+    },
+    {
+      "role": "caption",
+      "binding": "caption",
+      "text": "不同段位的有钱人",
+      "font_key": "字由永胜粗宋",
+      "size_px": 91.35,
+      "center": [
+        540.0,
+        1248.1701030927838
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 980,
+      "opacity": 1.0,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025
+        }
+      },
+      "native_material_id": "F3124687-1C7F-4fbf-84FE-CCA3480AC5B1",
+      "native_segment_id": "0D2ADE9F-9CDB-4dcc-8C61-FBBD08E91FDA"
+    }
+  ],
+  "native_template_file": "native-template.json",
+  "source_composition": {
+    "image_layers": [
+      {
+        "source": "D:\\禹橙IP剪辑风格\\背景\\huaban-5582380225.jpg",
+        "sha256": "5cd84d1c0f6f5b4d19c01dd852b9b9186d56e3e133b52096e20b6fd7c913fdc7",
+        "asset": "../assets/CY-017-huaban-5582380225.jpg",
+        "native_clip": {
+          "alpha": 1.0,
+          "flip": {
+            "horizontal": false,
+            "vertical": false
+          },
+          "rotation": 0.0,
+          "rotation3d": [],
+          "scale": {
+            "x": 1.2626820921287742,
+            "y": 1.2626820921287742
+          },
+          "transform": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "native_material_id": "F7D987C3-B655-4814-A8E2-44E405CB0BAB",
+        "render_size": [
+          1119,
+          2424
+        ],
+        "masks": [
+          {
+            "native": {
+              "aspectRatio": 1.0,
+              "centerX": 0.05110529211972029,
+              "centerY": -0.6005627819512702,
+              "expansion": 0.0,
+              "feather": 0.0,
+              "height": 0.0,
+              "invert": true,
+              "rotation": 0.0,
+              "roundCorner": 0.0,
+              "width": 0.28
+            },
+            "local_boundary_y": 1687.8820917249395,
+            "local_feather_px": 0.0,
+            "note": "Local linear-mask equivalent; native feather pixels not GUI-validated."
+          }
+        ]
+      },
+      {
+        "source": "D:\\禹橙IP剪辑风格\\背景\\huaban-5582380225.jpg",
+        "sha256": "5cd84d1c0f6f5b4d19c01dd852b9b9186d56e3e133b52096e20b6fd7c913fdc7",
+        "asset": "../assets/CY-017-huaban-5582380225.jpg",
+        "native_clip": {
+          "alpha": 1.0,
+          "flip": {
+            "horizontal": false,
+            "vertical": false
+          },
+          "rotation": 0.0,
+          "rotation3d": [],
+          "scale": {
+            "x": 1.337127659574468,
+            "y": 1.337127659574468
+          },
+          "transform": {
+            "x": 0.0,
+            "y": 1.1672627496077983
+          }
+        },
+        "native_material_id": "43535025-5931-41d0-94BF-24B64F3CCC3B",
+        "render_size": [
+          1185,
+          2567
+        ],
+        "masks": [
+          {
+            "native": {
+              "aspectRatio": 1.0,
+              "centerX": 0.12503374045218726,
+              "centerY": -0.43242072569612816,
+              "expansion": 0.0,
+              "feather": 0.0,
+              "height": 0.0,
+              "invert": false,
+              "rotation": 0.0,
+              "roundCorner": 0.0,
+              "width": 0.28
+            },
+            "local_boundary_y": 394.4397618074941,
+            "local_feather_px": 0.0,
+            "note": "Local linear-mask equivalent; native feather pixels not GUI-validated."
+          }
+        ]
+      }
+    ],
+    "sticker_layers": []
+  },
+  "verification": {
+    "static": "rendered_pending_visual_review",
+    "native_gui": "not_verified",
+    "mask_feather": "local equivalent only; preserve native config for native export",
+    "animations": "native references preserved; static local renderer does not execute proprietary text animations"
+  },
+  "style": {
+    "engine": "registered_native_multifont",
+    "title_lines": [
+      {
+        "text": "",
+        "y": 170,
+        "size": 100,
+        "color": "FFFFFF"
+      },
+      {
+        "text": "",
+        "y": 290,
+        "size": 100,
+        "color": "FFDE00"
+      }
+    ],
+    "identity": [],
+    "footer": [],
+    "vertical": [],
+    "text_bindings": {}
+  },
+  "approval": {
+    "date": "2026-12-21",
+    "scope": "User approved locally rendered preview; not Jianying-native pixel equivalence"
+  }
+}

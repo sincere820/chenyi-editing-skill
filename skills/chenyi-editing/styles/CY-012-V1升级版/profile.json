@@ -1,0 +1,370 @@
+{
+  "schema_version": 2,
+  "style_id": "CY-012",
+  "name": "V1升级版",
+  "version": "1.0.0",
+  "identity_owner": "禹橙",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "viewport": [
+    0,
+    350,
+    1080,
+    1605
+  ],
+  "frame": {
+    "kind": "gold_geometry",
+    "asset": "../assets/gold-geometry.png"
+  },
+  "font_resources": {
+    "Aa研宋": {
+      "effect_id": "7130644288047682085",
+      "filename": "Aa研宋.ttf",
+      "sha256": "bc9cadc3746b487cd0c9bfe7141ef8c4b9456f9b33bd9ba8413c8fdd8becbdef",
+      "redistribution": "Font binary not bundled. Resolve from user local licensed files/cache; no automatic substitution."
+    },
+    "字由永胜粗宋": {
+      "effect_id": "7504930745677253915",
+      "filename": "font.ttf",
+      "sha256": "b2473931ca2c8d72c808800f194c8dc146c8ad9384fd879ec5e80f241546f824",
+      "redistribution": "Font binary not bundled. Resolve from user local licensed files/cache; no automatic substitution."
+    },
+    "字由江湖体": {
+      "effect_id": "7080097079397192228",
+      "filename": "HelloFont ID JiangHuTi.ttf",
+      "sha256": "a238c6302de19fe5a7297aa1e13ff5aa7c9984c4bfecd1f61f3843bdb6d54220",
+      "redistribution": "Font binary not bundled. Resolve from user local licensed files/cache; no automatic substitution."
+    },
+    "思源粗宋": {
+      "effect_id": "6807742980271641102",
+      "filename": "SourceHanSerifCN-Heavy.otf",
+      "sha256": "115ee030d66716f7294f82c0c3e63f405a25c74a75705ba7e79fad42114b04de",
+      "redistribution": "Font binary not bundled. Resolve from user local licensed files/cache; no automatic substitution."
+    }
+  },
+  "text_layers": [
+    {
+      "role": "identity",
+      "binding": "name",
+      "text": "禹橙",
+      "font_key": "Aa研宋",
+      "size_px": 63.0,
+      "center": [
+        200.9999999999999,
+        1444.9999999999998
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFDE00"
+      ],
+      "max_width_px": 1050,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025,
+          "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+        },
+        "native_source": {
+          "diffuse": 0.025,
+          "shadow_smoothing": 0.45,
+          "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+        }
+      },
+      "native_material_id": "5929C4A4-BAD2-4c4d-8E7B-1DE8BA575CC7",
+      "native_segment_id": "37E5FCF2-BD39-47cc-9A4C-833D33340B74"
+    },
+    {
+      "role": "identity",
+      "binding": "platform",
+      "text": "·红人聚创业者服务平台",
+      "font_key": "Aa研宋",
+      "size_px": 41.12051954000153,
+      "center": [
+        262.26493835449213,
+        1555.3208541870115
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025,
+          "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+        },
+        "native_source": {
+          "diffuse": 0.025,
+          "shadow_smoothing": 0.45,
+          "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+        }
+      },
+      "native_material_id": "FCD92F2D-B072-43c7-B1E1-C116AE2B2F26",
+      "native_segment_id": "FEADB8E7-215A-4071-B8B4-6B790F287E0C"
+    },
+    {
+      "role": "identity",
+      "binding": "service",
+      "text": "·赋能企业AI四维增长",
+      "font_key": "Aa研宋",
+      "size_px": 41.12051954000153,
+      "center": [
+        244.70587849617016,
+        1506.8208503723145
+      ],
+      "line_spacing": 0.02,
+      "bold": true,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025,
+          "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+        },
+        "native_source": {
+          "diffuse": 0.025,
+          "shadow_smoothing": 0.45,
+          "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+        }
+      },
+      "native_material_id": "F8D5B3C9-845E-4f40-8DEA-591692AD5C85",
+      "native_segment_id": "1419BA71-F7AB-4d34-A176-E769717276F1"
+    },
+    {
+      "role": "title",
+      "binding": "title",
+      "text": "人生赚钱的意义\n给喜欢的一切投票",
+      "font_key": "字由永胜粗宋",
+      "size_px": 104.68865507865594,
+      "center": [
+        540.0,
+        234.75589370727548
+      ],
+      "line_spacing": 0.27,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF",
+        "#FFDE00"
+      ],
+      "max_width_px": 980,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025,
+          "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+        },
+        "native_source": {
+          "diffuse": 0.025,
+          "shadow_smoothing": 0.45,
+          "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+        }
+      },
+      "native_material_id": "874B41EF-14B7-46cb-8D1B-6BBBB5E55CCD",
+      "native_segment_id": "0DE8B72E-8AEB-4f29-B9F4-94157856337B"
+    },
+    {
+      "role": "footer",
+      "binding": "footer",
+      "text": "个人观点 仅供参考\n无不良引导",
+      "font_key": "字由江湖体",
+      "size_px": 43.34849498327761,
+      "center": [
+        540.0,
+        1646.5177286560195
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "shadow": {
+        "enabled": false,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025,
+          "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+        },
+        "native_source": {
+          "diffuse": 0.025,
+          "shadow_smoothing": 0.45,
+          "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+        }
+      },
+      "native_material_id": "35CDDB49-3D09-4c02-AA0B-26E3D0457162",
+      "native_segment_id": "807CF373-226D-429c-B770-4FA06AEAF78A"
+    },
+    {
+      "role": "vertical",
+      "binding": "vertical",
+      "text": "此\n视\n频\n借\n助\n了\nAI\n技\n术",
+      "font_key": "字由江湖体",
+      "size_px": 43.34849498327761,
+      "center": [
+        1008.65984277436,
+        1670.6835309135254
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 1050,
+      "shadow": {
+        "enabled": false,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025,
+          "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+        },
+        "native_source": {
+          "diffuse": 0.025,
+          "shadow_smoothing": 0.45,
+          "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+        }
+      },
+      "native_material_id": "4AC984BD-BF11-4498-8E24-EF0328965D8C",
+      "native_segment_id": "0E403990-C08D-492b-834B-8A9049C8CCCC"
+    },
+    {
+      "role": "caption",
+      "binding": "caption",
+      "text": "不同段位的有钱人",
+      "font_key": "思源粗宋",
+      "size_px": 91.35,
+      "center": [
+        540.0,
+        1248.1701030927838
+      ],
+      "line_spacing": 0.02,
+      "bold": false,
+      "italic": false,
+      "line_colors": [
+        "#FFFFFF"
+      ],
+      "max_width_px": 980,
+      "shadow": {
+        "enabled": true,
+        "ui": {
+          "color": "#000000",
+          "opacity_percent": 100,
+          "blur_percent": 15,
+          "distance": 5,
+          "angle_degrees": -45
+        },
+        "local_renderer": {
+          "blur_font_ratio": 0.025,
+          "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+        },
+        "native_source": {
+          "diffuse": 0.025,
+          "shadow_smoothing": 0.45,
+          "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+        }
+      },
+      "native_material_id": "F3C35204-06E6-4202-8DD3-E913681EB22C",
+      "native_segment_id": "4A0064D9-2FF5-46a9-866F-5F3FA8762FB0"
+    }
+  ],
+  "native_template_file": "native-template.json",
+  "shadow_authority": {
+    "enabled": true,
+    "ui": {
+      "color": "#000000",
+      "opacity_percent": 100,
+      "blur_percent": 15,
+      "distance": 5,
+      "angle_degrees": -45
+    },
+    "local_renderer": {
+      "blur_font_ratio": 0.025,
+      "note": "Local blur calibration; not a mathematical conversion of Jianying UI15%."
+    },
+    "native_source": {
+      "diffuse": 0.025,
+      "shadow_smoothing": 0.45,
+      "source_note": "Preserved from actual native material; UI screenshot is authoritative for 15%."
+    }
+  },
+  "verification": {
+    "static": "rendered",
+    "native_gui": "not_verified",
+    "native_animation": "identity two intro lines typewriter II 0.5s; local static preview does not show animation"
+  },
+  "style": {
+    "engine": "registered_native_multifont",
+    "title_lines": [
+      {
+        "text": "",
+        "y": 170,
+        "size": 100,
+        "color": "FFFFFF"
+      },
+      {
+        "text": "",
+        "y": 290,
+        "size": 100,
+        "color": "FFDE00"
+      }
+    ],
+    "identity": [],
+    "footer": [],
+    "vertical": [],
+    "text_bindings": {}
+  }
+}
