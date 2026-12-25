@@ -60,7 +60,7 @@ def subtitles(plan,spans,duration,path):
         if sp['kind']=='host':
             for line in st.get('identity',[]):
                 add(sp['start'],sp['end'],line['text'],line['x'],line['y'],line['size'],line['color'],align=4)
-        elif sp.get('label'):
+        elif sp.get('show_label',False) and sp.get('label'):
             add(sp['start'],sp['end'],sp['label'],540,st.get('broll_label_y',1780),st.get('broll_label_size',30),layer=1)
     for line in st.get('footer',[]):
         add(0,duration,line['text'],line['x'],line['y'],line['size'],line['color'])
@@ -118,7 +118,7 @@ def main():
         a=round(b['start']*fps);z=min(total,round(b['end']*fps))
         if a>=total:break
         if a>cursor:spans.append({'kind':'host','start':cursor/fps,'end':a/fps,'source_in':cursor/fps,'path':str(master)})
-        sp={'kind':'broll','start':a/fps,'end':z/fps,'source_in':b['source_in'],'path':p['assets'][b['asset_id']]['path'],'label':b.get('label'),'focus_x':b.get('focus_x',0.5)}
+        sp={'kind':'broll','start':a/fps,'end':z/fps,'source_in':b['source_in'],'path':p['assets'][b['asset_id']]['path'],'label':b.get('label'),'show_label':b.get('show_label',False),'focus_x':b.get('focus_x',0.5)}
         if b.get('zoom',1)!=1 or b.get('focus_y',.5)!=.5:
             if not 1<=b.get('zoom',1)<=3 or not 0<=b.get('focus_y',.5)<=1:raise ValueError('Invalid crop')
             sp.update(zoom=b.get('zoom',1),focus_y=b.get('focus_y',.5))

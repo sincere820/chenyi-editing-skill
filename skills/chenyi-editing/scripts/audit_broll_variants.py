@@ -115,7 +115,7 @@ def load_clips(spec: str, digest_cache: dict, sample_cache: dict, interval: floa
                 sample_cache[key] = []
         clips.append(dict(
             version=name, index=index, path=str(path),
-            start=start, end=end, source_in=source_in,
+            start=start, end=end, source_in=source_in, source_out=source_in+end-start,
             scene_group_id=segment.get("scene_group_id"),
             special_reuse_reason=segment.get("special_reuse_reason"),
             sha256=digest_cache[path], hashes=sample_cache.get(key, []),
@@ -161,6 +161,8 @@ def main():
             left=[left["version"], left["index"]],
             right=[right["version"], right["index"]],
             same_file=exact,
+            source_interval_overlap=bool(exact and max(left["source_in"],right["source_in"]) < min(left["source_out"],right["source_out"])),
+            source_intervals=[[left["source_in"],left["source_out"]],[right["source_in"],right["source_out"]]],
             minimum_hamming=distance,
             within_version=left["version"] == right["version"],
             cross_version=left["version"] != right["version"],

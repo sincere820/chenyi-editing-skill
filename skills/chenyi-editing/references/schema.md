@@ -7,7 +7,7 @@
 - `source/duration/fps/speed`：实际源片（或已粗剪片）、秒数、30、1。
 - `tools`：当前FFmpeg/ffprobe路径。
 - `style`：模板中的字体、标题、身份、位置；字体路径必须实际存在。
-- `captions`：start/end/text/timing_basis。成片秒数，严格有序、不重叠，每条≤13字符且宽≤970；按词时间切，不按字符平均分配冒充精确对齐。
+- `captions`：start/end/text/timing_basis。成片秒数，严格有序、不重叠，13字符为常见排版起点、宽幅按所选风格配置，优先完整词组与语义分句；按词时间切，不按字符平均分配冒充精确对齐。
 - `assets`：ID映射到path/type及出处；type=image时按指定时长显示，视频不得超出素材源时长。
 - `broll`：start/end/asset_id/source_in/focus_x/label/reason。不重叠；focus_x在0–1；固定当前竖屏scale-fill裁切。多版本批次另用 `scene_group_id`（意群编号，跨版本对齐同一内容）与 `special_reuse_reason`（例外复用理由，空为普通镜头）。
 - `speed`：本版口播变速倍率，默认 1；`source_time_map`：气口粗剪/变速后附映射，当前source必须改为rough片；不能把原片时钟直接塞入成片配置。
@@ -23,7 +23,7 @@ python scripts/render_edit.py "/work/项目/edit-plan.json" --output "/work/项�
 
 renderer输出：MP4、旁边的review.json、editing/内ASS/SRT、picture-cache中间画面。不要把同名SRT放视频旁让播放器自动叠双字幕。缓存可重建，原素材不可删。ASS/SRT/JSON均可修改再渲染，但不是可拖动的原生NLE时间轴。
 
-当前渲染器：1080×1920/30fps、硬切、源讲话整轨、B-roll覆盖、标题字幕；任意重排/变速不支持。气口删减需先经natural_pause_cut及remap_plan，或由原生编辑器以保留区间完成。没有听审则不执行删减。输出路径建议避免单引号等FFmpeg滤镜特殊字符；不要为绕开路径问题修改源文件名，改用正常的项目输出路径。
+当前渲染器：1080×1920/30fps、硬切、源讲话整轨、B-roll覆盖、标题字幕；任意重排/变速不支持。气口删减需先经natural_pause_cut及remap_plan，或由原生编辑器以保留区间完成。删减范围与授权按最新完整精剪/纯去气口规则执行；未实听如实记录，不再用旧的笼统无听审禁剪覆盖用户授权。输出路径建议避免单引号等FFmpeg滤镜特殊字符；不要为绕开路径问题修改源文件名，改用正常的项目输出路径。
 
 仅Python语法通过不足以验证，见测试记录中的真实解码与时间映射检查。参考渲染器已在Windows执行；macOS/Linux仅做便携路径设计，需目标环境预览验证，不宣称所有平台已实测。
 # v2.1 完整交付与扩展字段
@@ -51,3 +51,9 @@ python scripts/finalize_delivery.py --master "/work/master.mp4" --cover "/work/�
 可追加 `--ffmpeg` / `--ffprobe` 完整路径；用户指定原曲直加时使用 `--music-mode original`，不执行默认淡入淡出和限幅。音乐长度不足先单独做好并复查循环，脚本不会悄悄硬拼。无配乐省略 `--music`，无首帧封面省略 `--cover`。新文件路径不能与母版或已有输出冲突。
 
 报告中的解码、时长、帧数只是技术检查；实际首两帧、声音峰值、同步与听感仍需检查。备份通过文件链接或复制复用母版，不再次编码。当前辅助工具不创建剪映原生草稿。
+
+
+v2.4.2：B-roll的label默认仅为内部记录，不渲染。只有show_label=true且有明确披露/用户要求时才绘制，普通素材不得自动设为true。片头声学起点与讲话段响度验收见opening-audio-broll-feedback.md。
+
+
+v2.5.0：片头`first_sound_seconds`与封面`first_cover_image_diff`分开记录；音频处理保存目标、实测、actual normalization_type、最终混音true_peak。底片→风格与BGM映射存批次配置，不作为通用默认。见batch-workflow-v250.md。

@@ -135,7 +135,7 @@ def composite_video(plan,profile,profile_path,visual,master,out,folder,duration,
             canvas=Image.new('RGBA',(1080,1920))
             if c:
                 layer,_=text_layers(profile,fonts,caption=c['text'],roles={'caption'},bindings=bindings);canvas.alpha_composite(layer)
-            if br and br.get('label'):annotate(canvas,br['label'],850,profile['viewport'][3]-42,28)
+            if br and br.get('show_label',False) and br.get('label'):annotate(canvas,br['label'],850,profile['viewport'][3]-42,28)
             for note in active:annotate(canvas,note['text'],note.get('x',540),note.get('y',1400),note.get('size',30))
             png=layers/f'cue-{len(cache):04}.png';canvas.save(png);cache[signature]=png
         entries.append((cache[signature],b-a))

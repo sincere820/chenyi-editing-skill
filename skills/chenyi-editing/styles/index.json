@@ -142,6 +142,21 @@
       "profile": "CY-018-V5风格/profile.json",
       "preview": "CY-018-V5风格/CY-018-效果图.jpg",
       "description": "永胜粗宋标题、三极宋黑体超粗字幕、斜分隔线身份；原深蓝金色山线边框。"
+    },
+    {
+      "id": "CY-019",
+      "name": "V2带货版风格",
+      "aliases": [
+        "V2带货版",
+        "带货版V2"
+      ],
+      "version": "1.0.0",
+      "status": "active",
+      "visibility": "primary",
+      "folder": "CY-019-V2带货版风格",
+      "profile": "CY-019-V2带货版风格/profile.json",
+      "preview": "CY-019-V2带货版风格/CY-019-效果图.jpg",
+      "description": "电商带货版V2风格：无顶部标题，保留禹橙竖/横排身份与三极极宋超粗字幕，底部三行合规提示小字。"
     }
   ],
   "selection_policy": {
@@ -160,7 +175,8 @@
     "CY-015",
     "CY-016",
     "CY-017",
-    "CY-018"
+    "CY-018",
+    "CY-019"
   ],
   "candidate_style_ids": []
 }
